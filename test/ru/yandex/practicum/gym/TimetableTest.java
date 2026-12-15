@@ -1,8 +1,7 @@
 package ru.yandex.practicum.gym;
 
-import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
-
 import java.util.*;
 
 public class TimetableTest {
@@ -18,8 +17,13 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        //Проверить, что за понедельник вернулось одно занятие
-        //Проверить, что за вторник не вернулось занятий
+        // За понедельник вернулось одно занятие.
+        assertEquals(1, timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY).size());
+        assertEquals(singleTrainingSession, timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY)
+                .get(singleTrainingSession.getTimeOfDay()).getFirst());
+
+        // За вторник не вернулось занятий.
+        assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
     }
 
     @Test
@@ -46,9 +50,22 @@ public class TimetableTest {
         timetable.addNewTrainingSession(thursdayChildTrainingSession);
         timetable.addNewTrainingSession(saturdayChildTrainingSession);
 
-        // Проверить, что за понедельник вернулось одно занятие
-        // Проверить, что за четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00
-        // Проверить, что за вторник не вернулось занятий
+        // За понедельник вернулось одно занятие.
+        assertEquals(1, timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY).size());
+
+        // За четверг вернулось два занятия в правильном порядке: сначала в 13:00, потом в 20:00.
+        Map<TimeOfDay, List<TrainingSession>> trainingSessionsForThursday =
+                timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
+        assertEquals(2, trainingSessionsForThursday.size());
+        Iterator<Map.Entry<TimeOfDay, List<TrainingSession>>> iterator =
+                trainingSessionsForThursday.entrySet().iterator();
+        assertEquals(thursdayChildTrainingSession.getTimeOfDay(), iterator.next().getKey());
+        assertEquals(thursdayAdultTrainingSession.getTimeOfDay(), iterator.next().getKey());
+
+
+        // За вторник не вернулось занятий.
+        assertTrue(timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY).isEmpty());
+
     }
 
     @Test
@@ -62,8 +79,16 @@ public class TimetableTest {
 
         timetable.addNewTrainingSession(singleTrainingSession);
 
-        //Проверить, что за понедельник в 13:00 вернулось одно занятие
-        //Проверить, что за понедельник в 14:00 не вернулось занятий
+        // За понедельник в 13:00 вернулось одно занятие.
+        assertFalse(timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY,
+                singleTrainingSession.getTimeOfDay()).isEmpty());
+        assertEquals(singleTrainingSession, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY,
+                singleTrainingSession.getTimeOfDay()).getFirst());
+
+        // За понедельник в 14:00 не вернулось занятий.
+        assertTrue(timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY,
+                new TimeOfDay(14, 0)).isEmpty());
+
     }
 
 }

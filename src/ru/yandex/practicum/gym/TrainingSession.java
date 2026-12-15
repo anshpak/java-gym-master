@@ -1,14 +1,16 @@
 package ru.yandex.practicum.gym;
 
+import java.util.Objects;
+
 public class TrainingSession {
 
-    //группа
+    // Группа.
     private Group group;
-    //тренер
+    // Тренер.
     private Coach coach;
-    //день недели
+    // День недели.
     private DayOfWeek dayOfWeek;
-    //время начала занятия
+    // Время начала занятия.
     private TimeOfDay timeOfDay;
 
     public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
@@ -32,5 +34,23 @@ public class TrainingSession {
 
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
+    }
+
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        } else if (o == null || getClass() != o.getClass()) {
+            return false;
+        } else {
+            TrainingSession otherTrainingSession = (TrainingSession) o;
+            return Objects.equals(group, otherTrainingSession.getGroup())
+                    && Objects.equals(coach, otherTrainingSession.getCoach())
+                    && Objects.equals(dayOfWeek, otherTrainingSession.getDayOfWeek())
+                    && Objects.equals(timeOfDay, otherTrainingSession.getTimeOfDay());
+        }
+    }
+
+    public int hashCode() {
+        return Objects.hash(group, coach, dayOfWeek, timeOfDay);
     }
 }
