@@ -5,11 +5,11 @@ import java.util.Objects;
 public class Coach {
 
     // Фамилия.
-    private String surname;
+    private final String surname;
     // Имя.
-    private String name;
+    private final String name;
     // Отчество.
-    private String middleName;
+    private final String middleName;
 
     public Coach(String surname, String name, String middleName) {
         this.surname = surname;

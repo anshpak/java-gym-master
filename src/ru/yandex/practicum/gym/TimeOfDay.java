@@ -5,9 +5,9 @@ import java.util.Objects;
 public class TimeOfDay implements Comparable<TimeOfDay> {
 
     // Часы (от 0 до 23).
-    private int hours;
+    private final int hours;
     // Минуты (от 0 до 59).
-    private int minutes;
+    private final int minutes;
 
     public TimeOfDay(int hours, int minutes) {
         this.hours = hours;

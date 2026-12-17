@@ -5,13 +5,13 @@ import java.util.Objects;
 public class TrainingSession {
 
     // Группа.
-    private Group group;
+    private final Group group;
     // Тренер.
-    private Coach coach;
+    private final Coach coach;
     // День недели.
-    private DayOfWeek dayOfWeek;
+    private final DayOfWeek dayOfWeek;
     // Время начала занятия.
-    private TimeOfDay timeOfDay;
+    private final TimeOfDay timeOfDay;
 
     public TrainingSession(Group group, Coach coach, DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         this.group = group;

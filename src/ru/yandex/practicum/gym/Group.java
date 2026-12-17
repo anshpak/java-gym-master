@@ -4,11 +4,11 @@ import java.util.Objects;
 
 public class Group {
     // Название группы.
-    private String title;
+    private final String title;
     // Тип (взрослая или детская).
-    private Age age;
+    private final Age age;
     // Длительность (в минутах).
-    private int duration;
+    private final int duration;
 
     public Group(String title, Age age, int duration) {
         this.title = title;
