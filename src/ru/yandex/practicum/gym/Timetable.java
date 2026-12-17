@@ -5,9 +5,11 @@ import java.util.*;
 public class Timetable {
 
     private final Map<DayOfWeek, Map<TimeOfDay, List<TrainingSession>>> timetable;
+    private final Map<Coach, Integer> trainingsTableCounter;
 
     public Timetable() {
         timetable = new HashMap<>();
+        trainingsTableCounter = new HashMap<>();
     }
 
     public void addNewTrainingSession(TrainingSession trainingSession) {
@@ -30,6 +32,21 @@ public class Timetable {
                 trainingSessionsForDayAndTime.add(trainingSession);
             }
         }
+
+        trainingsTableCounter.merge(trainingSession.getCoach(), 1, Integer::sum);
+    }
+
+    public List<CounterOfTrainings> getCountByCoaches() {
+        List<CounterOfTrainings> counterOfTrainingsList = new ArrayList<>();
+        for (Map.Entry<Coach, Integer> entry : trainingsTableCounter.entrySet()) {
+            counterOfTrainingsList.add(new CounterOfTrainings(entry.getKey(), entry.getValue()));
+        }
+        Collections.sort(counterOfTrainingsList);
+        return counterOfTrainingsList;
+    }
+
+    public Map<Coach, Integer> getTrainingsTableCounter() {
+        return Collections.unmodifiableMap(trainingsTableCounter);
     }
 
     public Map<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
