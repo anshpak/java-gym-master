@@ -144,23 +144,23 @@ public class TimetableTest {
         Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
 
         Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
-        TrainingSession firstMondayChildTrainingSession = new TrainingSession(groupAdult, coach,
+        TrainingSession secondMondayChildTrainingSession = new TrainingSession(groupAdult, coach,
+                DayOfWeek.MONDAY, new TimeOfDay(12, 15));
+
+        timetable.addNewTrainingSession(secondMondayChildTrainingSession);
+
+        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
+        TrainingSession firstMondayChildTrainingSession = new TrainingSession(groupChild, coach,
                 DayOfWeek.MONDAY, new TimeOfDay(12, 0));
 
         timetable.addNewTrainingSession(firstMondayChildTrainingSession);
-
-        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
-        TrainingSession secondMondayChildTrainingSession = new TrainingSession(groupChild, coach,
-                DayOfWeek.MONDAY, new TimeOfDay(12, 5));
-
-        timetable.addNewTrainingSession(secondMondayChildTrainingSession);
 
         // За понедельник вернулось два занятия.
         Map<TimeOfDay, List<TrainingSession>> trainingSessionsForMonday =
                 timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
         assertEquals(2, trainingSessionsForMonday.size());
 
-        // За понедельник вернулось два занятия в правильном порядке: сначала в 12:00, потом в 12:05.
+        // За понедельник вернулось два занятия в правильном порядке: сначала в 12:00, потом в 12:15.
         Iterator<Map.Entry<TimeOfDay, List<TrainingSession>>> iterator =
                 trainingSessionsForMonday.entrySet().iterator();
         assertEquals(firstMondayChildTrainingSession.getTimeOfDay(), iterator.next().getKey());
