@@ -54,7 +54,12 @@ public class Timetable {
         if (trainingSessionsForDay == null) {
             return Collections.emptyMap();
         } else {
-            return Collections.unmodifiableMap(trainingSessionsForDay);
+            Map<TimeOfDay, List<TrainingSession>> unmodifiableTrainingSessionsForDay = new HashMap<>();
+            for (Map.Entry<TimeOfDay, List<TrainingSession>> timeOfDayEntry : trainingSessionsForDay.entrySet()) {
+                unmodifiableTrainingSessionsForDay.put(timeOfDayEntry.getKey(),
+                            Collections.unmodifiableList(timeOfDayEntry.getValue()));
+            }
+            return Collections.unmodifiableMap(unmodifiableTrainingSessionsForDay);
         }
     }
 
@@ -67,7 +72,7 @@ public class Timetable {
             if (trainingSessionsForDayAndTime == null) {
                 return Collections.emptyList();
             } else {
-                return Collections.unmodifiableList(trainingSessionsForDay.get(timeOfDay));
+                return Collections.unmodifiableList(trainingSessionsForDayAndTime);
             }
         }
     }

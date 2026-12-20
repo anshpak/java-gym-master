@@ -39,6 +39,11 @@ public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
     }
 
     @Override
+    public int hashCode() {
+        return Objects.hash(coach, counter);
+    }
+
+    @Override
     public String toString() {
         return coach + ": " + counter;
     }

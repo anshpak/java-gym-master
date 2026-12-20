@@ -109,6 +109,7 @@ public class TimetableTest {
                 new TimeOfDay(14, 0)).isEmpty());
     }
 
+    @Test
     void testGetTrainingSessionsForDayAndTimeWithCollisions() {
         Timetable timetable = new Timetable();
 
@@ -189,7 +190,7 @@ public class TimetableTest {
     }
 
     @Test
-    void testGetTrainingsTableCounterForMultipleSessions() {
+    void testGetTrainingsTableCounterForMultipleSessionsWithRandom() {
         Timetable timetable = new Timetable();
         Map<Coach, Integer> trainingsTableCounter = new HashMap<>();
 
@@ -214,7 +215,7 @@ public class TimetableTest {
     }
 
     @Test
-    void testGetCountByCoachesForMultipleSessions() {
+    void testGetCountByCoachesForMultipleSessionsWithRandom() {
         Timetable timetable = new Timetable();
         List<CounterOfTrainings> counterOfTrainingsList = new ArrayList<>();
 
@@ -235,6 +236,55 @@ public class TimetableTest {
         }
 
         Collections.sort(counterOfTrainingsList);
+
+        assertEquals(timetable.getCountByCoaches(), counterOfTrainingsList);
+    }
+
+    @Test
+    void testGetCountByCoachesForMultipleSessionsWithDeterministic() {
+        Timetable timetable = new Timetable();
+        List<CounterOfTrainings> counterOfTrainingsList = new ArrayList<>();
+        Coach coachVasiliev = new Coach("Васильев", "Николай", "Сергеевич");
+        Coach coachGromov = new Coach("Громов", "Степан", "Никитович");
+        Coach coachCovalchuk = new Coach("Ковальчук", "Федор", "Евгеньевич");
+        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
+
+        counterOfTrainingsList.add(new CounterOfTrainings(coachVasiliev, 3));
+        counterOfTrainingsList.add(new CounterOfTrainings(coachGromov, 2));
+        counterOfTrainingsList.add(new CounterOfTrainings(coachCovalchuk, 1));
+
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachVasiliev, DayOfWeek.MONDAY,
+                new TimeOfDay(12, 0)));
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachVasiliev, DayOfWeek.MONDAY,
+                new TimeOfDay(13, 0)));
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachVasiliev, DayOfWeek.MONDAY,
+                new TimeOfDay(14, 0)));
+
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachGromov, DayOfWeek.MONDAY,
+                new TimeOfDay(15, 0)));
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachGromov, DayOfWeek.MONDAY,
+                new TimeOfDay(16, 0)));
+
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachCovalchuk, DayOfWeek.MONDAY,
+                new TimeOfDay(17, 0)));
+
+        assertEquals(timetable.getCountByCoaches(), counterOfTrainingsList);
+    }
+
+    @Test
+    void testGetCountByCoachesForCoachesWithTheSameCredentials() {
+        Timetable timetable = new Timetable();
+        List<CounterOfTrainings> counterOfTrainingsList = new ArrayList<>();
+        Coach coachVasiliev1 = new Coach("Васильев", "Николай", "Сергеевич");
+        Coach coachVasiliev2 = new Coach("Васильев", "Николай", "Сергеевич");
+        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
+
+        counterOfTrainingsList.add(new CounterOfTrainings(new Coach("Васильев", "Николай", "Сергеевич"), 2));
+
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachVasiliev1, DayOfWeek.MONDAY,
+                new TimeOfDay(12, 0)));
+        timetable.addNewTrainingSession(new TrainingSession(groupChild, coachVasiliev2, DayOfWeek.MONDAY,
+                new TimeOfDay(13, 0)));
 
         assertEquals(timetable.getCountByCoaches(), counterOfTrainingsList);
     }
